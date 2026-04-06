@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>入学おめでとう</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: sans-serif;
+      margin-top: 100px;
+    }
+    #main { display: none; }
+    img {
+      width: 150px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 入力画面 -->
+<div id="inputArea">
+  <h2>キーワードを入力してください</h2>
+  <input type="text" id="keyword">
+  <button onclick="check()">送信</button>
+</div>
+
+<!-- クリア画面 -->
+<div id="main">
+  <h1>入学＆クリアおめでとう！</h1>
+  <p>扉が現れた…</p>
+  <img src="https://cdn-icons-png.flaticon.com/512/69/69524.png" id="door">
+</div>
+
+<script>
+  let clickCount = 0;
+
+  function check() {
+    const input = document.getElementById("keyword").value;
+    if (input === "大正解") {
+      document.getElementById("inputArea").style.display = "none";
+      document.getElementById("main").style.display = "block";
+    } else {
+      alert("違います");
+    }
+  }
+
+  document.getElementById("door").onclick = function() {
+    clickCount++;
+    if (clickCount === 3) {
+      window.location.href = "ex.html"; // EXナゾページ
+    }
+  };
+</script>
+
+</body>
+</html>
